@@ -61,7 +61,7 @@ const geistSans = Geist({
  * flash is covered by `display: "swap"`), but nothing is fetched on a route that never
  * renders that script. That includes Devanagari: preloading its 120 KB held back the
  * JavaScript on every page, in every language, on a slow connection. Geist
- * (Latin) keeps `next/font`'s default preload, since it is the base UI font on every route. The
+  * (Latin) keeps `next/font`'s default preload, since it is the base UI font on every route. The
  * language picker does not fetch the script fonts for its labels either: the language names
  * use the phone's own font, so the picker downloads only Latin and Hindi — see the
  * page-weight measurements in `docs/architecture.md`.

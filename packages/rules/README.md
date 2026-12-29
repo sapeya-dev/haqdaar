@@ -65,6 +65,17 @@ One result for each scheme you pass in, in the same order:
 
 `failed` lists the ids of the rules they miss. Each scheme also has its benefit, the papers to carry, where to apply and why people are turned away, all in English. **Show `benefit` and `commonRejections` with every result**: they hold the conditions the questions don't cover.
 
+Some rules are about something the questions do not ask. PM-SYM limits a person's *own* income, but the answers record household income; PM-KISAN excludes a government pension of ₹10,000 a month or more, but the answers record only whether there is one. A criterion like that has extra text, `cannotTell`, saying what the person should check. If its id is in `failed`, nobody knows yet whether the person meets that rule, so do not tell them they do not meet it. Show the `cannotTell` text instead. For a failed criterion without `cannotTell`, the person does not meet the rule:
+
+```js
+for (const id of result.failed) {
+  const criterion = scheme.criteria.find((c) => c.id === id);
+  console.log(criterion.cannotTell ?? `Does not meet: ${criterion.describe}`);
+}
+```
+
+For example, a made-up person aged 30 with a household income of ₹20,000 a month gets a `near_miss` for PM-SYM with `incomeUpTo15000` in `failed`. That does not mean their own income is over ₹15,000, so show that criterion's `cannotTell` text, which asks them to check their own income.
+
 The types `Answers`, `Scheme`, `Criterion`, `Source`, `Outcome` and `Determination` are exported too.
 
 ## Sources and dates

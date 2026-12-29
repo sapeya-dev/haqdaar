@@ -96,6 +96,15 @@ function linkHelplines(text: string, rtl: boolean): ReactNode {
   return parts;
 }
 
+/** The website a source link leads to, e.g. "pib.gov.in" — so links can be told apart. */
+function sourceHostname(url: string): string | null {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "") || null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Renders one scheme's explanation, in the fixed order the task requires: headline,
  * benefit, documents checklist, where to go, why people are rejected, the state top-up
@@ -112,15 +121,6 @@ function linkHelplines(text: string, rtl: boolean): ReactNode {
  * make. They are translated where `content/schemes` has the language, and are the rule
  * file's English everywhere else — still better than the person not being told why.
  */
-/** The website a source link leads to, e.g. "pib.gov.in" — so links can be told apart. */
-function sourceHostname(url: string): string | null {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "") || null;
-  } catch {
-    return null;
-  }
-}
-
 export default function SchemeCard({ result, langCode }: SchemeCardProps) {
   const { explanation, sources, stateTopUpPossible, outcome } = result;
   const failedCriteria = outcome === "qualifies" ? [] : (result.failedCriteria ?? []);

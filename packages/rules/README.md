@@ -77,7 +77,7 @@ The types `Answers`, `Scheme`, `Criterion`, `Source`, `Outcome` and `Determinati
 
 - **Rules change.** An installed version does not update itself. `checkedOn` tells you how old a rule is, not whether it is still right.
 - **Central schemes only.** States run their own schemes and often add to these amounts. `schemesForState` is ready for them, but none is included yet.
-- **Ten answers are not a full application.** Offices check things this package doesn't ask about, such as the official BPL list, income tax and land records. A ration card stands in for the BPL list here.
+- **These answers are not a full application.** Offices check things this package doesn't ask about, such as the official BPL list, income tax and land records. A ration card stands in for the BPL list here.
 - **Not legal or financial advice**, and not connected to any government body.
 
 Found a wrong rule? [Report it](https://github.com/sattiku/haqdaar/issues/new/choose) with a link to the official page.
